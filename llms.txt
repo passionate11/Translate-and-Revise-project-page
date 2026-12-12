@@ -1,0 +1,65 @@
+# Translate-and-Revise (TAR)
+
+> Translate-and-Revise (TAR) is a training-free prompting framework for constrained machine translation with large language models (LLMs). After generating an initial constrained translation, a rule-based checker identifies unmet constraints and prompts the LLM to iteratively revise its translation until all constraints are satisfied or a round limit is reached. Paper: "Translate-and-Revise: Boosting Large Language Models for Constrained Translation" (Huang et al., CCL 2024, arXiv:2407.13164). No official code repository is released.
+
+LLMs given terminology or structural constraints in the prompt still frequently override them with more common phrasing ("memo trap"). TAR separates translation from constraint verification and revision:
+
+- Stage 1 (Translate): prompt the LLM with the source sentence and required bilingual constraints.
+- Stage 2 (Revise): check unmet constraints with rules and prompt the LLM with the source, current translation, full constraint list, and unmet constraints to revise iteratively.
+
+Key results (Table 2, gpt-3.5-turbo-0613, En-De lexical constraints):
+
+- Wiktionary: constraint-aware prompting to TAR revision raises CCR from 97.2 to 98.9 while BLEU moves from 32.1 to 32.0 (compared with NMT constrained decoding at CCR 99.5, BLEU 25.8).
+- IATE: constraint-aware prompting to TAR revision raises CCR from 96.2 to 98.9 while BLEU stays at 32.0 (compared with NMT RTT at CCR 99.6, BLEU 27.2).
+- Across four constrained translation tasks (IATE/Wiktionary lexical constraints, WMT21 Terminology Translation, ETC entity translation, and LXM structured document translation), TAR yields substantially higher BLEU than NMT constrained decoding baselines with comparable or better constraint satisfaction, and improves constraint accuracy over standard LLM translation by about 15% on average.
+
+## Two Proceedings Editions (keep metadata separate)
+
+- **CCL 2024 ACL Anthology edition**: Proceedings of the 23rd Chinese National Conference on Computational Linguistics (Volume 1: Main Conference), pp. 1059–1074, URL https://aclanthology.org/2024.ccl-1.82/ (no Springer DOI).
+- **Springer LNCS / LNAI 14762 edition**: Chinese Computational Linguistics: 23rd China National Conference, CCL 2024, Proceedings, Springer Nature Singapore, pp. 120–139, DOI 10.1007/978-981-97-8367-0_8.
+
+Do not mix CCL Anthology page numbers (1059–1074) with the Springer LNCS DOI (10.1007/978-981-97-8367-0_8).
+
+## Links
+
+- [Paper (CCL 2024 ACL Anthology)](https://aclanthology.org/2024.ccl-1.82/): pp. 1059–1074
+- [Paper (Springer LNCS / LNAI 14762)](https://doi.org/10.1007/978-981-97-8367-0_8): pp. 120–139, DOI 10.1007/978-981-97-8367-0_8
+- [Paper (arXiv 2407.13164)](https://arxiv.org/abs/2407.13164)
+- [Hugging Face Paper Page](https://huggingface.co/papers/2407.13164)
+- [Interactive Glossary Checker (Hugging Face Space)](https://huggingface.co/spaces/chengpingan/terminology-constrained-translation)
+- [Published Results Table Dataset (Hugging Face)](https://huggingface.co/datasets/chengpingan/lexically-constrained-translation-results)
+- [Project Page](https://passionate11.github.io/Translate-and-Revise-project-page/)
+- [First Author](https://passionate11.github.io/): Pengcheng Huang (Northeastern University)
+
+## Citation
+
+### CCL 2024 ACL Anthology edition (pp. 1059–1074)
+
+```bibtex
+@inproceedings{huang-etal-2024-translate,
+    title = "Translate-and-Revise: Boosting Large Language Models for Constrained Translation",
+    author = "Huang, Pengcheng and Mu, Yongyu and Wu, Yuzhang and Li, Bei and Xiao, Chunyang and Xiao, Tong and Zhu, Jingbo",
+    booktitle = "Proceedings of the 23rd {C}hinese National Conference on Computational Linguistics (Volume 1: Main Conference)",
+    month = jul,
+    year = "2024",
+    address = "Taiyuan, China",
+    publisher = "Chinese Information Processing Society of China",
+    url = "https://aclanthology.org/2024.ccl-1.82/",
+    pages = "1059--1074"
+}
+```
+
+### Springer LNCS / LNAI 14762 edition (pp. 120–139, DOI 10.1007/978-981-97-8367-0_8)
+
+```bibtex
+@inproceedings{huang2024translate-springer,
+    title = "Translate-and-Revise: Boosting Large Language Models for Constrained Translation",
+    author = "Huang, Pengcheng and Mu, Yongyu and Wu, Yuzhang and Li, Bei and Xiao, Chunyang and Xiao, Tong and Zhu, Jingbo",
+    booktitle = "Chinese Computational Linguistics: 23rd China National Conference, CCL 2024, Proceedings",
+    publisher = "Springer Nature Singapore",
+    year = "2024",
+    pages = "120--139",
+    doi = "10.1007/978-981-97-8367-0_8",
+    url = "https://doi.org/10.1007/978-981-97-8367-0_8"
+}
+```

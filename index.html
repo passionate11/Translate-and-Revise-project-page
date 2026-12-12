@@ -66,31 +66,54 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "ScholarlyArticle",
-  "@id": "https://passionate11.github.io/Translate-and-Revise-project-page/#paper",
-  "name": "Translate-and-Revise: Boosting Large Language Models for Constrained Translation",
-  "headline": "Translate-and-Revise: Boosting Large Language Models for Constrained Translation",
-  "alternateName": "TAR",
-  "abstract": "Imposing constraints on machine translation systems presents a challenging issue because these systems are not trained to make use of constraints in generating adequate, fluent translations. This paper leverages large language models (LLMs) for constrained translation by giving them translation instructions and constraints as prompts. Because LLMs can be overly confident in their predictions and ignore given constraints, it adds a revision process that prompts the LLM with the constraints that have not yet been met. Evaluated on four constrained translation tasks covering lexical and structural constraints, the approach improves constraint-based translation accuracy by 15% over standard LLMs and significantly outperforms state-of-the-art neural machine translation (NMT) methods.",
-  "datePublished": "2024-07",
-  "inLanguage": "en",
-  "keywords": ["constrained translation", "lexically constrained translation", "terminology translation", "named entity translation", "structured document translation", "large language models", "self-revision", "prompting"],
-  "author": [
-    { "@type": "Person", "@id": "https://passionate11.github.io/#person", "name": "Pengcheng Huang", "url": "https://passionate11.github.io/", "affiliation": { "@type": "CollegeOrUniversity", "name": "Northeastern University" } },
-    { "@type": "Person", "name": "Yongyu Mu" },
-    { "@type": "Person", "name": "Yuzhang Wu" },
-    { "@type": "Person", "name": "Bei Li" },
-    { "@type": "Person", "name": "Chunyang Xiao" },
-    { "@type": "Person", "name": "Tong Xiao" },
-    { "@type": "Person", "name": "Jingbo Zhu" }
-  ],
-  "isPartOf": { "@type": "CreativeWork", "name": "Proceedings of the 23rd Chinese National Conference on Computational Linguistics (CCL 2024), Volume 1: Main Conference" },
-  "publisher": { "@type": "Organization", "name": "Chinese Information Processing Society of China" },
-  "pagination": "1059-1074",
-  "identifier": { "@type": "PropertyValue", "propertyID": "arXiv", "value": "2407.13164" },
-  "url": "https://passionate11.github.io/Translate-and-Revise-project-page/",
-  "image": "https://passionate11.github.io/Translate-and-Revise-project-page/static/images/og.png",
-  "sameAs": ["https://arxiv.org/abs/2407.13164", "https://aclanthology.org/2024.ccl-1.82/", "https://doi.org/10.1007/978-981-97-8367-0_8"]
+  "@graph": [
+    {
+      "@type": "ScholarlyArticle",
+      "@id": "https://passionate11.github.io/Translate-and-Revise-project-page/#paper",
+      "name": "Translate-and-Revise: Boosting Large Language Models for Constrained Translation",
+      "headline": "Translate-and-Revise: Boosting Large Language Models for Constrained Translation",
+      "alternateName": "TAR",
+      "abstract": "Imposing constraints on machine translation systems presents a challenging issue because these systems are not trained to make use of constraints in generating adequate, fluent translations. This paper leverages large language models (LLMs) for constrained translation by giving them translation instructions and constraints as prompts. Because LLMs can be overly confident in their predictions and ignore given constraints, it adds a revision process that prompts the LLM with the constraints that have not yet been met. Evaluated on four constrained translation tasks covering lexical and structural constraints, the approach improves constraint-based translation accuracy by 15% over standard LLMs and achieves much higher BLEU with comparable or better constraint satisfaction relative to NMT constrained decoding baselines.",
+      "datePublished": "2024-07",
+      "inLanguage": "en",
+      "keywords": ["constrained translation", "lexically constrained translation", "terminology translation", "named entity translation", "structured document translation", "large language models", "self-revision", "prompting"],
+      "author": [
+        { "@type": "Person", "@id": "https://passionate11.github.io/#person", "name": "Pengcheng Huang", "url": "https://passionate11.github.io/", "affiliation": { "@type": "CollegeOrUniversity", "name": "Northeastern University" } },
+        { "@type": "Person", "name": "Yongyu Mu" },
+        { "@type": "Person", "name": "Yuzhang Wu" },
+        { "@type": "Person", "name": "Bei Li" },
+        { "@type": "Person", "name": "Chunyang Xiao" },
+        { "@type": "Person", "name": "Tong Xiao" },
+        { "@type": "Person", "name": "Jingbo Zhu" }
+      ],
+      "isPartOf": { "@type": "CreativeWork", "name": "Proceedings of the 23rd Chinese National Conference on Computational Linguistics (CCL 2024), Volume 1: Main Conference" },
+      "publisher": { "@type": "Organization", "name": "Chinese Information Processing Society of China" },
+      "pagination": "1059-1074",
+      "identifier": { "@type": "PropertyValue", "propertyID": "arXiv", "value": "2407.13164" },
+      "mainEntityOfPage": "https://passionate11.github.io/Translate-and-Revise-project-page/",
+      "url": "https://passionate11.github.io/Translate-and-Revise-project-page/",
+      "image": "https://passionate11.github.io/Translate-and-Revise-project-page/static/images/og.png",
+      "sameAs": ["https://arxiv.org/abs/2407.13164", "https://aclanthology.org/2024.ccl-1.82/", "https://doi.org/10.1007/978-981-97-8367-0_8"]
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://huggingface.co/datasets/chengpingan/lexically-constrained-translation-results",
+      "name": "Lexically Constrained Translation Results (Translate-and-Revise, CCL 2024)",
+      "description": "Published BLEU and constraint completion rate (CCR) results on IATE and Wiktionary English-German lexically constrained translation from Table 2 of Translate-and-Revise (CCL 2024).",
+      "url": "https://huggingface.co/datasets/chengpingan/lexically-constrained-translation-results",
+      "citation": { "@id": "https://passionate11.github.io/Translate-and-Revise-project-page/#paper" },
+      "isAccessibleForFree": true,
+      "inLanguage": ["en", "de"]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://huggingface.co/spaces/chengpingan/terminology-constrained-translation",
+      "name": "Terminology-Constrained Translation Glossary Checker",
+      "url": "https://huggingface.co/spaces/chengpingan/terminology-constrained-translation",
+      "about": { "@id": "https://passionate11.github.io/Translate-and-Revise-project-page/#paper" },
+      "applicationCategory": "EducationalApplication"
+    }
+  ]
 }
 </script>
 </head>
@@ -155,11 +178,23 @@
       </a>
       <a class="btn" href="https://aclanthology.org/2024.ccl-1.82/" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" class="ic"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H12v15H5.5A1.5 1.5 0 0 0 4 20.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H12v15h6.5a1.5 1.5 0 0 1 1.5 1.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
-        ACL Anthology
+        CCL Anthology
+      </a>
+      <a class="btn" href="https://doi.org/10.1007/978-981-97-8367-0_8" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" class="ic"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H12v15H5.5A1.5 1.5 0 0 0 4 20.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H12v15h6.5a1.5 1.5 0 0 1 1.5 1.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        Springer LNCS
       </a>
       <a class="btn" href="https://aclanthology.org/2024.ccl-1.82.pdf" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" class="ic"><path d="M6 3h8l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3v4h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
         PDF
+      </a>
+      <a class="btn" href="https://huggingface.co/spaces/chengpingan/terminology-constrained-translation" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M9.5 12l2 2 3.5-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Glossary Checker (HF Space)
+      </a>
+      <a class="btn" href="https://huggingface.co/datasets/chengpingan/lexically-constrained-translation-results" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" class="ic"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 10h16M10 4v16" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+        Results Dataset (HF)
       </a>
       <a class="btn" href="#bibtex">
         <svg viewBox="0 0 24 24" class="ic"><path d="M7 7h10M7 11h10M7 15h6" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
@@ -226,7 +261,8 @@
       <dt>Models</dt><dd>Main: gpt-3.5-turbo-0613 (temperature 0, one-shot prompts). Also GPT-3 (text-davinci-003), GPT-4 and Qwen-14B-Chat, and as a reviser on top of a WMT21-winning NMT system.</dd>
       <dt>Benchmarks</dt><dd>IATE and Wiktionary (En&ndash;De), WMT21 Terminology Translation (En&ndash;Zh, En&ndash;Ru), Entity Translation Corpus ETC (En&ndash;Zh, En&ndash;Ru, Zh&ndash;En, Ru&ndash;En), LXM structured documents (En&ndash;Zh/De/Fr/Ru)</dd>
       <dt>Metrics</dt><dd>BLEU, constraint completion rate (CCR), COMET (entities), structure accuracy rate (SAR) and structure match rate (SMR)</dd>
-      <dt>Venue</dt><dd>CCL 2024, the 23rd Chinese National Conference on Computational Linguistics (Taiyuan, China), pp. 1059&ndash;1074</dd>
+      <dt>Venue</dt><dd>CCL 2024 (23rd Chinese National Conference on Computational Linguistics, Taiyuan, China) — published in two distinct editions: <a href="https://aclanthology.org/2024.ccl-1.82/" target="_blank" rel="noopener">CCL 2024 ACL Anthology</a> (pp. 1059&ndash;1074) and <a href="https://doi.org/10.1007/978-981-97-8367-0_8" target="_blank" rel="noopener">Springer LNCS / LNAI 14762</a> (pp. 120&ndash;139, DOI <code>10.1007/978-981-97-8367-0_8</code>).</dd>
+      <dt>Resources</dt><dd><a href="https://huggingface.co/spaces/chengpingan/terminology-constrained-translation" target="_blank" rel="noopener">Interactive Glossary Checker (HF Space)</a> · <a href="https://huggingface.co/datasets/chengpingan/lexically-constrained-translation-results" target="_blank" rel="noopener">Published Table 2 Results Dataset (HF)</a> · No official code repository is released.</dd>
     </dl>
   </div>
 </section>
@@ -463,7 +499,7 @@ Revised translation result:</pre>
     </tbody>
     </table>
     </div>
-    <p class="tnote"><span class="chip best-chip">Bold</span> = best in each column (ties included). Revision raises CCR on every lexical dataset while BLEU stays within &plusmn;0.5. On LXM the Translate stage is already at or near 100% structure accuracy, so there is little left for revision to fix.</p>
+    <p class="tnote"><span class="chip best-chip">Bold</span> = best in each column (ties included). Revision raises CCR on every lexical dataset while BLEU stays within &plusmn;0.5. Compared with NMT constrained decoding baselines, TAR achieves much higher BLEU with comparable or better constraint satisfaction. On LXM the Translate stage is already at or near 100% structure accuracy, so there is little left for revision to fix. Machine-readable Table 2 scores are hosted at <a href="https://huggingface.co/datasets/chengpingan/lexically-constrained-translation-results" target="_blank" rel="noopener">Hugging Face Datasets</a>, and an interactive prompt/glossary walkthrough is available at the <a href="https://huggingface.co/spaces/chengpingan/terminology-constrained-translation" target="_blank" rel="noopener">Glossary Checker Space</a>.</p>
   </div>
 </section>
 
@@ -547,9 +583,11 @@ Revised translation result:</pre>
 <section class="section" id="bibtex">
   <div class="container">
     <h2 class="kicker">BibTeX</h2>
-    <p class="tnote">The BibTeX below cites the <a href="https://aclanthology.org/2024.ccl-1.82/">ACL Anthology proceedings record</a> (pp. 1059–1074). The <a href="https://doi.org/10.1007/978-981-97-8367-0_8">Springer proceedings edition</a> is on pp. 120–139 and has DOI 10.1007/978-981-97-8367-0_8.</p>
+    <p class="tnote">This paper appears in two separate proceedings editions with different pagination and publishers. Choose either record below and do not mix the CCL 2024 Anthology page range (<code>1059--1074</code>) with the Springer LNCS DOI (<code>10.1007/978-981-97-8367-0_8</code>, pp. <code>120--139</code>).</p>
+
+    <h3 class="subhead">CCL 2024 ACL Anthology edition (pp. 1059&ndash;1074)</h3>
     <div class="bib-wrap reveal">
-      <button class="copy-btn" id="copyBib" aria-label="Copy BibTeX">Copy</button>
+      <button class="copy-btn" id="copyBib" data-copy-target="bibText" aria-label="Copy CCL Anthology BibTeX">Copy</button>
       <pre id="bibText">@inproceedings{huang-etal-2024-translate,
     title = "Translate-and-Revise: Boosting Large Language Models for Constrained Translation",
     author = "Huang, Pengcheng and Mu, Yongyu and Wu, Yuzhang and Li, Bei and Xiao, Chunyang and Xiao, Tong and Zhu, Jingbo",
@@ -562,6 +600,21 @@ Revised translation result:</pre>
     pages = "1059--1074",
 }</pre>
     </div>
+
+    <h3 class="subhead">Springer LNCS / LNAI 14762 edition (pp. 120&ndash;139, DOI 10.1007/978-981-97-8367-0_8)</h3>
+    <div class="bib-wrap reveal">
+      <button class="copy-btn" id="copyBibSpringer" data-copy-target="bibTextSpringer" aria-label="Copy Springer LNCS BibTeX">Copy</button>
+      <pre id="bibTextSpringer">@inproceedings{huang2024translate-springer,
+    title = "Translate-and-Revise: Boosting Large Language Models for Constrained Translation",
+    author = "Huang, Pengcheng and Mu, Yongyu and Wu, Yuzhang and Li, Bei and Xiao, Chunyang and Xiao, Tong and Zhu, Jingbo",
+    booktitle = "Chinese Computational Linguistics: 23rd China National Conference, CCL 2024, Proceedings",
+    publisher = "Springer Nature Singapore",
+    year = "2024",
+    pages = "120--139",
+    doi = "10.1007/978-981-97-8367-0_8",
+    url = "https://doi.org/10.1007/978-981-97-8367-0_8"
+}</pre>
+    </div>
   </div>
 </section>
 
@@ -570,12 +623,16 @@ Revised translation result:</pre>
   <div class="container narrow">
     <p class="foot-links">
       <a href="https://arxiv.org/abs/2407.13164" target="_blank" rel="noopener">arXiv</a> ·
-      <a href="https://aclanthology.org/2024.ccl-1.82/" target="_blank" rel="noopener">ACL Anthology</a> ·
+      <a href="https://aclanthology.org/2024.ccl-1.82/" target="_blank" rel="noopener">CCL Anthology</a> ·
+      <a href="https://doi.org/10.1007/978-981-97-8367-0_8" target="_blank" rel="noopener">Springer LNCS</a> ·
       <a href="https://aclanthology.org/2024.ccl-1.82.pdf" target="_blank" rel="noopener">PDF</a> ·
+      <a href="https://huggingface.co/spaces/chengpingan/terminology-constrained-translation" target="_blank" rel="noopener">HF Space</a> ·
+      <a href="https://huggingface.co/datasets/chengpingan/lexically-constrained-translation-results" target="_blank" rel="noopener">Results Dataset</a> ·
       <a href="mailto:pengcheng.neu@outlook.com">Contact</a>
     </p>
     <p class="foot-meta">More from the first author, <a href="https://passionate11.github.io/">Pengcheng Huang</a>:</p>
     <ul class="related">
+      <li><a href="https://passionate11.github.io/ec2-bench-project-page/">EC&sup2;-Bench: Empowering Edge Agents &mdash; Edge-Cloud Collaboration in LLM Agent Execution</a> (arXiv 2026)</li>
       <li><a href="https://passionate11.github.io/ParamMute-project-page/">ParamMute: Suppressing Knowledge-Critical FFNs for Faithful Retrieval-Augmented Generation</a> (NeurIPS 2025)</li>
       <li><a href="https://passionate11.github.io/Uncode-project-page/">UNCODE: Empirical Analysis of Decoding Biases in Masked Diffusion Models</a> (ACL 2026)</li>
     </ul>

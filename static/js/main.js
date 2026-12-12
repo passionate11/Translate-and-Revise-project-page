@@ -51,22 +51,26 @@
   }
 
   /* ---- copy BibTeX ---- */
-  var copyBtn = document.getElementById('copyBib');
-  var bibText = document.getElementById('bibText');
+  var copyBtns = document.querySelectorAll('.copy-btn');
+  var t = function (k, fb) { return (window.uncodeT && window.uncodeT(k)) || fb; };
   // expose a hook so i18n.js can refresh the idle label on language switch
   window.uncodeRefreshCopyLabel = function () {
-    if (copyBtn && !copyBtn.classList.contains('done')) {
-      copyBtn.textContent = (window.uncodeT && window.uncodeT('copy')) || 'Copy';
-    }
+    copyBtns.forEach(function (btn) {
+      if (!btn.classList.contains('done')) {
+        btn.textContent = t('copy', 'Copy');
+      }
+    });
   };
-  if (copyBtn && bibText) {
-    var t = function (k, fb) { return (window.uncodeT && window.uncodeT(k)) || fb; };
-    copyBtn.addEventListener('click', function () {
-      var text = bibText.innerText;
+  copyBtns.forEach(function (btn) {
+    var targetId = btn.getAttribute('data-copy-target') || 'bibText';
+    var targetEl = document.getElementById(targetId);
+    if (!targetEl) return;
+    btn.addEventListener('click', function () {
+      var text = targetEl.innerText;
       var done = function () {
-        copyBtn.textContent = t('copy.done', 'Copied!');
-        copyBtn.classList.add('done');
-        setTimeout(function () { copyBtn.textContent = t('copy', 'Copy'); copyBtn.classList.remove('done'); }, 1800);
+        btn.textContent = t('copy.done', 'Copied!');
+        btn.classList.add('done');
+        setTimeout(function () { btn.textContent = t('copy', 'Copy'); btn.classList.remove('done'); }, 1800);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done, fallback);
@@ -78,7 +82,7 @@
         document.body.removeChild(ta);
       }
     });
-  }
+  });
 
   /* ---- lightbox for figures (mouse + keyboard) ---- */
   var lightbox = document.getElementById('lightbox');
